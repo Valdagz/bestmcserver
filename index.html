@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>bestmcserver.net</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="bestmcserver.net home">
+        <span class="brand-mark" aria-hidden="true">B</span>
+        <span>bestmcserver.net</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#servers">Servers</a>
+        <a href="#create">Create</a>
+        <a href="#files">Files</a>
+      </nav>
+      <button class="ghost-button" id="topSignIn" type="button">
+        <span class="google-mark">G</span>
+        Sign in
+      </button>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="heroTitle">
+        <div class="hero-media" aria-hidden="true"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+          <p class="eyebrow">Minecraft hosting panel</p>
+          <h1 id="heroTitle">bestmcserver.net</h1>
+          <p class="hero-copy">Create a server, pick a version, upload mods or plugins, and keep everything ready from one clean dashboard.</p>
+          <div class="hero-actions">
+            <button class="primary-button" id="heroSignIn" type="button">
+              <span class="google-mark">G</span>
+              Continue with Google
+            </button>
+            <a class="secondary-button" href="#create">Build a server</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="dashboard" aria-label="Hosting dashboard">
+        <aside class="account-panel" aria-label="Account">
+          <div class="profile-row">
+            <div class="avatar" id="avatar">?</div>
+            <div>
+              <p class="panel-label">Account</p>
+              <h2 id="accountName">Guest</h2>
+            </div>
+          </div>
+          <p class="status-pill" id="authStatus">Supabase not connected</p>
+          <button class="primary-button full-width" id="accountButton" type="button">
+            <span class="google-mark">G</span>
+            Sign in with Google
+          </button>
+          <form class="email-auth-form" id="emailAuthForm">
+            <label>
+              Email
+              <input id="emailInput" name="email" type="email" placeholder="you@example.com" autocomplete="email">
+            </label>
+            <label>
+              Verification code
+              <input id="otpInput" name="otp" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="6-digit code" autocomplete="one-time-code">
+            </label>
+            <div class="auth-actions">
+              <button class="secondary-button" id="sendCodeButton" type="submit">Send code</button>
+              <button class="secondary-button" id="verifyCodeButton" type="button">Verify code</button>
+            </div>
+          </form>
+        </aside>
+
+        <section class="workspace">
+          <div class="section-heading">
+            <div>
+              <p class="panel-label">Control center</p>
+              <h2 id="servers">My servers</h2>
+            </div>
+            <button class="icon-button" id="newServerButton" type="button" aria-label="Create new server" title="Create new server">+</button>
+          </div>
+
+          <div class="server-grid" id="serverGrid"></div>
+
+          <div class="builder-layout">
+            <section class="panel" id="create" aria-labelledby="createTitle">
+              <div class="section-heading compact">
+                <div>
+                  <p class="panel-label">Create server</p>
+                  <h2 id="createTitle">Server setup</h2>
+                </div>
+                <span class="status-pill">Draft</span>
+              </div>
+
+              <form class="server-form">
+                <label>
+                  Server name
+                  <input id="serverName" name="serverName" type="text" value="My Minecraft Server" autocomplete="off">
+                </label>
+
+                <div class="form-row">
+                  <label>
+                    Software
+                    <select id="software" name="software">
+                      <option>Paper</option>
+                      <option>Vanilla</option>
+                      <option>Spigot</option>
+                      <option>Forge</option>
+                      <option>Fabric</option>
+                    </select>
+                  </label>
+
+                  <label>
+                    Version
+                    <select id="version" name="version"></select>
+                  </label>
+                </div>
+
+                <div class="form-row">
+                  <label>
+                    Memory
+                    <select id="memory" name="memory">
+                      <option>1 GB</option>
+                      <option selected>2 GB</option>
+                      <option>4 GB</option>
+                      <option>8 GB</option>
+                    </select>
+                  </label>
+
+                  <label>
+                    Region
+                    <select id="region" name="region">
+                      <option>Europe</option>
+                      <option>North America</option>
+                      <option>Asia</option>
+                    </select>
+                  </label>
+                </div>
+
+                <button class="primary-button full-width" type="button" id="createButton">Create server request</button>
+              </form>
+            </section>
+
+            <section class="panel" id="files" aria-labelledby="filesTitle">
+              <div class="section-heading compact">
+                <div>
+                  <p class="panel-label">Server files</p>
+                  <h2 id="filesTitle">Mods and plugins</h2>
+                </div>
+                <span class="status-pill" id="fileCount">0 files</span>
+              </div>
+
+              <div class="drop-zone" id="dropZone">
+                <input id="fileInput" type="file" multiple accept=".jar,.zip,.toml,.json,.yml,.yaml">
+                <div class="upload-icon" aria-hidden="true">+</div>
+                <h3>Drop mods or plugins here</h3>
+                <p>.jar, .zip, .toml, .json, .yml</p>
+                <button class="secondary-button" type="button" id="browseButton">Choose files</button>
+              </div>
+
+              <ul class="file-list" id="fileList" aria-label="Selected files"></ul>
+            </section>
+          </div>
+
+          <section class="panel connection-panel" aria-labelledby="connectionTitle">
+            <div>
+              <p class="panel-label">Real server IP</p>
+              <h2 id="connectionTitle">Provisioning connection</h2>
+              <p id="connectionCopy">Supabase can save users, files, and server requests. A VPS or dedicated machine must create the Minecraft process and send the join IP back.</p>
+            </div>
+            <div class="ip-box" id="ipBox">
+              <span>Waiting for server</span>
+              <strong>pending.bestmcserver.net</strong>
+            </div>
+          </section>
+        </section>
+      </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
